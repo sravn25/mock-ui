@@ -1,8 +1,8 @@
-import { ENDPOINT_OPTIONS, type EndpointOption } from "../utils/endpoints-ui";
+import { API_REGISTRY, type ApiDefinition } from "../utils/registry";
 
 type SelectorProps = {
-  endpoint: EndpointOption;
-  onChange: (value: EndpointOption) => void;
+  endpoint: ApiDefinition;
+  onChange: (endpoint: ApiDefinition) => void;
 };
 
 const Selector: React.FC<SelectorProps> = ({ endpoint, onChange }) => {
@@ -11,16 +11,17 @@ const Selector: React.FC<SelectorProps> = ({ endpoint, onChange }) => {
       <label className="block text-sm mb-1 text-slate-400">Endpoint</label>
       <select
         className="w-full bg-slate-900 border border-slate-700 rounded p-2 text-sm"
-        value={endpoint.label}
-        onChange={(e) =>
-          onChange(
-            ENDPOINT_OPTIONS.find((opt) => opt.label === e.target.value)!,
-          )
-        }
+        value={endpoint.id}
+        onChange={(e) => {
+          const selected = API_REGISTRY.find(
+            (api) => api.id === e.target.value,
+          );
+          if (selected) onChange(selected);
+        }}
       >
-        {ENDPOINT_OPTIONS.map((opt) => (
-          <option key={opt.label} value={opt.label}>
-            {opt.label} ({opt.method})
+        {API_REGISTRY.map((api) => (
+          <option key={api.id} value={api.label}>
+            {api.label}
           </option>
         ))}
       </select>

@@ -33,3 +33,20 @@ export const DEFAULT_PAYLOAD = `{
   "client_id": "client-a",
   "data": {}
 }`;
+
+export type EventStage =
+  | "collection"
+  | "packing"
+  | "delivery"
+  | "issue"
+  | "linen"
+  | "sync";
+
+export const STAGE_RULES: Record<EventStage, string[]> = {
+  collection: ["collection_created"],
+  packing: ["packing_list_created"],
+  delivery: ["delivery_order_created"],
+  issue: ["missing_linen", "damaged_linen"],
+  linen: ["linen"],
+  sync: ["sync-data"],
+};

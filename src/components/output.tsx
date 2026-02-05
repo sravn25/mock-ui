@@ -1,6 +1,7 @@
 import { useState } from "react";
+import CodeBlock from "./codeBlock";
 
-const Output = ({ curl }: { curl: string }) => {
+const Output = ({ curl, method }: { curl: string; method: "GET" | "POST" }) => {
   const [copied, setCopied] = useState(false);
 
   const onCopy = async () => {
@@ -13,25 +14,34 @@ const Output = ({ curl }: { curl: string }) => {
     }
   };
 
+  const badgeColor =
+    method === "POST"
+      ? "bg-emerald-600/20 text-emerald-400 border-emerald-600/30"
+      : "bg-sky-600/20 text-sky-400 border-sky-600/30";
+
   return (
     <div>
-      <div className="flex justify-between pb-2">
-        <label className="block text-sm mb-1 text-slate-400">
-          Generated curl
-        </label>
+      <div className="flex items-center justify-between mb-1">
+        <div className="flex items-center gap-2">
+          <span className="text-sm text-slate-400">Generated curl</span>
+          <span className={`text-xs px-2 py-0.5 rounded border ${badgeColor}`}>
+            {method}
+          </span>
+        </div>
+
         <button
           onClick={onCopy}
           className="text-xs px-2 py-1 rounded border border-slate-700
                      bg-slate-900 hover:bg-slate-800
                      text-slate-300 hover:text-white
-                     transition"
+                     transition hover:cursor-pointer"
+          disabled={copied}
         >
           {copied ? "Copied!" : "Copy"}
         </button>
       </div>
-      <pre className="bg-slate-900 border border-slate-700 rounded p-3 text-sm overflow-auto">
-        {curl}
-      </pre>
+
+      <CodeBlock code={curl} />
     </div>
   );
 };
